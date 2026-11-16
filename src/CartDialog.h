@@ -3,6 +3,7 @@
 #include "Database.h"
 
 #include <QDialog>
+#include <QJsonArray>
 #include <QLabel>
 #include <QTableWidget>
 

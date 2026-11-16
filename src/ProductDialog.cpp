@@ -52,8 +52,9 @@ void ProductDialog::save()
     product["price"] = m_price->value();
     product["stock"] = m_stock->value();
 
-    if (m_db->saveProduct(product))
+    QJsonObject response = m_db->call("product_save", product);
+    if (Database::ok(response))
         accept();
     else
-        m_message->setText(m_db->lastError());
+        m_message->setText(response["message"].toString());
 }

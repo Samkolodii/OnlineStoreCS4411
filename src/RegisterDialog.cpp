@@ -48,12 +48,14 @@ void RegisterDialog::submit()
         return;
     }
 
-    QString role = "customer";
-    if (m_makeAdmin)
-        role = "admin";
-
-    if (m_db->createAccount(username(), m_fullName->text(), m_email->text(), m_password->text(), role))
+    QJsonObject response = m_db->call(m_makeAdmin ? "admin_create" : "register", {
+        {"username", username()},
+        {"full_name", m_fullName->text()},
+        {"email", m_email->text()},
+        {"password", m_password->text()},
+    });
+    if (Database::ok(response))
         accept();
     else
-        m_message->setText(m_db->lastError());
+        m_message->setText(response["message"].toString());
 }

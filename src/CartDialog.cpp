@@ -51,7 +51,7 @@ CartDialog::CartDialog(Database* db, QWidget* parent) : QDialog(parent)
 
 void CartDialog::loadCart()
 {
-    m_items = m_db->cart();
+    m_items = m_db->call("cart_list")["data"].toArray();
 
     double total = 0;
     m_table->setRowCount(0);
@@ -78,7 +78,7 @@ void CartDialog::removeSelected()
         return;
 
     QJsonObject item = m_items[selected.first()->row()].toObject();
-    m_db->removeFromCart(item["product_id"].toInt());
+    m_db->call("cart_remove", {{"product_id", item["product_id"]}});
     loadCart();
 }
 
@@ -97,8 +97,9 @@ void CartDialog::checkout()
                  + " (" + money(price) + " each) = " + money(subtotal) + "\n";
     }
 
-    if (!m_db->checkout()) {
-        QMessageBox::warning(this, "Checkout", m_db->lastError());
+    QJsonObject response = m_db->call("cart_checkout");
+    if (!Database::ok(response)) {
+        QMessageBox::warning(this, "Checkout", response["message"].toString());
         loadCart();
         return;
     }

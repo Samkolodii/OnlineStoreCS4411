@@ -1,7 +1,8 @@
 # Online Store
 
 A C++ / Qt desktop store. The data is in a MariaDB database that runs in
-Docker. The app connects with an API key and sends and receives JSON.
+Docker. The app connects with an API key. Windows talk to the database
+through `Database::call(action, json)`, which returns JSON answers.
 
 ## Install (one time)
 
@@ -50,12 +51,16 @@ The app reads `config/app_config.json`. To use MyRocks instead, copy
 MyRocks tables are the same store data. They cannot use foreign keys, so the
 app cleans up cart rows when a product is deleted.
 
-## Stop or reset the database
+There are no schema SQL files in the project anymore. The tables already live
+in the Docker volumes. Do **not** run `docker compose down -v` unless you have
+another way to recreate the tables, because that deletes the data permanently.
+
+## Stop the database
 
 ```powershell
 docker compose down      # stop (keeps the data)
-docker compose down -v   # stop and delete all data
 ```
+
 
 ## Start the application
 

@@ -30,8 +30,9 @@ LoginWindow::LoginWindow()
     connect(m_password, &QLineEdit::returnPressed, this, &LoginWindow::logIn);
     connect(registerButton, &QPushButton::clicked, this, &LoginWindow::openRegister);
 
-    if (!m_db.connect()) {
-        m_message->setText("Cannot connect to the database:\n" + m_db.lastError());
+    QString error;
+    if (!m_db.connect(error)) {
+        m_message->setText("Cannot connect to the database:\n" + error);
         loginButton->setEnabled(false);
         registerButton->setEnabled(false);
     }
@@ -39,8 +40,12 @@ LoginWindow::LoginWindow()
 
 void LoginWindow::logIn()
 {
-    if (!m_db.logIn(m_username->text().trimmed(), m_password->text())) {
-        m_message->setText(m_db.lastError());
+    QJsonObject response = m_db.call("login", {
+        {"username", m_username->text().trimmed()},
+        {"password", m_password->text()},
+    });
+    if (!Database::ok(response)) {
+        m_message->setText(response["message"].toString());
         return;
     }
     m_password->clear();

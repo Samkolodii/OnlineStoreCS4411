@@ -2,6 +2,7 @@
 
 #include "Database.h"
 
+#include <QJsonArray>
 #include <QLabel>
 #include <QLineEdit>
 #include <QSpinBox>

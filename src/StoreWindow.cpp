@@ -99,13 +99,13 @@ StoreWindow::StoreWindow(Database* db, QWidget* loginWindow)
 
 void StoreWindow::showUserName()
 {
-    QJsonObject account = m_db->account();
+    QJsonObject account = m_db->call("account_get")["data"].toObject();
     m_userLabel->setText("Signed in as " + account["username"].toString() + " (" + account["role"].toString() + ")");
 }
 
 void StoreWindow::loadProducts()
 {
-    m_products = m_db->products(m_search->text());
+    m_products = m_db->call("products", {{"search", m_search->text()}})["data"].toArray();
 
     m_table->setRowCount(0);  // also clears the selection
     m_table->setRowCount(m_products.size());
@@ -155,10 +155,14 @@ void StoreWindow::addToCart()
         return;
 
     QJsonObject product = m_products[row].toObject();
-    if (m_db->addToCart(product["id"].toInt(), m_quantity->value()))
+    QJsonObject response = m_db->call("cart_add", {
+        {"product_id", product["id"]},
+        {"quantity", m_quantity->value()},
+    });
+    if (Database::ok(response))
         m_message->setText("Added " + QString::number(m_quantity->value()) + " x " + product["name"].toString() + " to your cart.");
     else
-        m_message->setText(m_db->lastError());
+        m_message->setText(response["message"].toString());
 }
 
 void StoreWindow::openCart()
@@ -204,7 +208,7 @@ void StoreWindow::deleteProduct()
     if (QMessageBox::question(this, "Delete product", question) != QMessageBox::Yes)
         return;
 
-    m_db->deleteProduct(product["id"].toInt());
+    m_db->call("product_delete", {{"id", product["id"]}});
     m_message->setText("Product deleted.");
     loadProducts();
 }

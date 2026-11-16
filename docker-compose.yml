@@ -10,7 +10,6 @@ services:
       - "4411:3306"
     volumes:
       - data:/var/lib/mysql
-      - ./docker/init:/docker-entrypoint-initdb.d
 
   # Second copy of the same store, using MyRocks instead of InnoDB
   db_myrocks:
@@ -23,7 +22,6 @@ services:
       - "4412:3306"
     volumes:
       - data_myrocks:/var/lib/mysql
-      - ./docker/myrocks/init:/docker-entrypoint-initdb.d
 
 volumes:
   data:
