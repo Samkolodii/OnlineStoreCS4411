@@ -8,6 +8,7 @@ RegisterDialog::RegisterDialog(Database* db, bool makeAdmin, QWidget* parent) : 
     m_db = db;
     m_makeAdmin = makeAdmin;
 
+    //making UI of the add admin account
     if (makeAdmin)
         setWindowTitle("Create admin account");
     else
@@ -37,6 +38,8 @@ RegisterDialog::RegisterDialog(Database* db, bool makeAdmin, QWidget* parent) : 
     connect(createButton, &QPushButton::clicked, this, &RegisterDialog::submit);
 }
 
+
+//creating an admin account and adding to the db
 void RegisterDialog::submit()
 {
     if (username().isEmpty() || m_password->text().isEmpty()) {

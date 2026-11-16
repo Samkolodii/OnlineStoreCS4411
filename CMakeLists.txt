@@ -6,7 +6,7 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets Sql)
 
-add_executable(OnlineStore WIN32
+add_executable(OnlineStore
     src/main.cpp
     src/Database.cpp
     src/LoginWindow.cpp

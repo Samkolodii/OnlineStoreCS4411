@@ -16,19 +16,20 @@ StoreWindow::StoreWindow(Database* db, QWidget* loginWindow)
     m_db = db;
     m_loginWindow = loginWindow;
 
-    //main store's tag
+    //UI of the store
     setWindowTitle("Online Store");
     setAttribute(Qt::WA_DeleteOnClose);
     resize(700, 450);
 
-    //user label stuff
+
     m_userLabel = new QLabel;
     QPushButton* accountButton = new QPushButton("Account");
     QPushButton* logoutButton = new QPushButton("Log out");
 
     m_search = new QLineEdit;
     m_search->setPlaceholderText("Search products");
-    //reload button to see changes in the re-stock of the items
+
+
     QPushButton* reloadButton = new QPushButton("Reload");
 
     m_table = new QTableWidget(0, 4);
@@ -40,7 +41,7 @@ StoreWindow::StoreWindow(Database* db, QWidget* loginWindow)
 
     m_message = new QLabel;
 
-    //top bar: who is logged in on the left, Account / Log out on the right
+
     QHBoxLayout* top = new QHBoxLayout;
     top->addWidget(m_userLabel);
     top->addStretch();
@@ -51,7 +52,7 @@ StoreWindow::StoreWindow(Database* db, QWidget* loginWindow)
     searchRow->addWidget(m_search);
     searchRow->addWidget(reloadButton);
 
-    // admins get the product buttons, customers get the cart buttons
+    //if the account is admin account then load the admin UI else load customers ui
     QHBoxLayout* buttons = new QHBoxLayout;
     if (m_db->isAdmin()) {
         QPushButton* addButton = new QPushButton("Add product");
@@ -81,6 +82,7 @@ StoreWindow::StoreWindow(Database* db, QWidget* loginWindow)
         connect(cartButton, &QPushButton::clicked, this, &StoreWindow::openCart);
     }
 
+
     QVBoxLayout* layout = new QVBoxLayout(this);
     layout->addLayout(top);
     layout->addLayout(searchRow);
@@ -93,6 +95,7 @@ StoreWindow::StoreWindow(Database* db, QWidget* loginWindow)
     connect(m_search, &QLineEdit::textChanged, this, &StoreWindow::loadProducts);
     connect(reloadButton, &QPushButton::clicked, this, &StoreWindow::loadProducts);
 
+    //load the user and the products into the store
     showUserName();
     loadProducts();
 }
@@ -118,7 +121,7 @@ void StoreWindow::loadProducts()
     }
 }
 
-// Returns the row picked in the table, or -1 if nothing is picked.
+//return the number of the row selected, else -1
 int StoreWindow::selectedRow()
 {
     QList<QTableWidgetItem*> selected = m_table->selectedItems();
@@ -129,6 +132,7 @@ int StoreWindow::selectedRow()
     return selected.first()->row();
 }
 
+//open account window
 void StoreWindow::openAccount()
 {
     AccountDialog dialog(m_db, this);
@@ -138,6 +142,8 @@ void StoreWindow::openAccount()
     }
 }
 
+
+//logout of the store and close the store
 void StoreWindow::logOut()
 {
     // show the login window before closing this one, or Qt quits the app
@@ -146,7 +152,7 @@ void StoreWindow::logOut()
     close();
 }
 
-// ===== customers =====
+//customer's ui functions
 
 void StoreWindow::addToCart()
 {
@@ -169,10 +175,10 @@ void StoreWindow::openCart()
 {
     CartDialog dialog(m_db, this);
     dialog.exec();
-    loadProducts();  // the stock changes if they checked out
+    loadProducts();
 }
 
-// ===== admins =====
+//admin's ui functions
 
 void StoreWindow::addProduct()
 {

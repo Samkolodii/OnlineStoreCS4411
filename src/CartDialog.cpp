@@ -6,7 +6,7 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 
-// 24.5 -> "$24.50"
+//Changing the value in to the monetary look
 static QString money(double value)
 {
     return "$" + QString::number(value, 'f', 2);
@@ -14,11 +14,14 @@ static QString money(double value)
 
 CartDialog::CartDialog(Database* db, QWidget* parent) : QDialog(parent)
 {
+    //connecting the db
     m_db = db;
 
+    //title and size of the cart window
     setWindowTitle("My cart");
     resize(520, 320);
 
+    //adding the table and the stuff
     m_table = new QTableWidget(0, 4);
     m_table->setHorizontalHeaderLabels({"Product", "Price", "Quantity", "Subtotal"});
     m_table->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
@@ -26,11 +29,14 @@ CartDialog::CartDialog(Database* db, QWidget* parent) : QDialog(parent)
     m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_table->setSelectionMode(QAbstractItemView::SingleSelection);
 
+    //adding the buttons
     m_total = new QLabel;
     QPushButton* removeButton = new QPushButton("Remove selected");
     QPushButton* checkoutButton = new QPushButton("Checkout");
     QPushButton* closeButton = new QPushButton("Close");
 
+
+    //adding the buttons to the bottom of the screen
     QHBoxLayout* bottom = new QHBoxLayout;
     bottom->addWidget(m_total);
     bottom->addStretch();
@@ -42,10 +48,12 @@ CartDialog::CartDialog(Database* db, QWidget* parent) : QDialog(parent)
     layout->addWidget(m_table);
     layout->addLayout(bottom);
 
+    //giving the buttons a function
     connect(removeButton, &QPushButton::clicked, this, &CartDialog::removeSelected);
     connect(checkoutButton, &QPushButton::clicked, this, &CartDialog::checkout);
     connect(closeButton, &QPushButton::clicked, this, &QDialog::accept);
 
+    //connecting the information of the cart_list
     loadCart();
 }
 

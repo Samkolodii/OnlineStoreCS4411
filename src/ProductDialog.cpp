@@ -5,8 +5,11 @@
 
 ProductDialog::ProductDialog(Database* db, const QJsonObject& product, QWidget* parent) : QDialog(parent)
 {
+
+    //load the products
     m_db = db;
     m_productId = product["id"].toInt();
+
 
     if (m_productId == 0)
         setWindowTitle("Add product");
@@ -14,6 +17,8 @@ ProductDialog::ProductDialog(Database* db, const QJsonObject& product, QWidget* 
         setWindowTitle("Edit product");
     setMinimumWidth(340);
 
+
+    //UI of the store item's edit
     m_name = new QLineEdit(product["name"].toString());
     m_category = new QLineEdit(product["category"].toString());
     m_price = new QDoubleSpinBox;
@@ -37,7 +42,7 @@ ProductDialog::ProductDialog(Database* db, const QJsonObject& product, QWidget* 
 
     connect(saveButton, &QPushButton::clicked, this, &ProductDialog::save);
 }
-
+//saving the infomation and adding the porduct of the db
 void ProductDialog::save()
 {
     if (m_name->text().trimmed().isEmpty() || m_category->text().trimmed().isEmpty()) {

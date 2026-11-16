@@ -1,3 +1,6 @@
 cmake-build-*/
 build/
 .idea/
+main.exe
+src/moc_*.cpp
+*.user

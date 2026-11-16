@@ -284,7 +284,7 @@ QJsonObject Database::call(const QString& action, QJsonObject request)
     }
 
     if (action == "product_delete" && m_role == "admin") {
-        // MyRocks has no foreign-key cascade, so clear cart rows first
+        // clear cart rows for this product, then delete the product
         QSqlQuery clearCart;
         clearCart.prepare("DELETE FROM cart_items WHERE product_id = ?");
         clearCart.addBindValue(request["id"].toInt());

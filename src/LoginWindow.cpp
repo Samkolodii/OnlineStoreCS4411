@@ -11,6 +11,7 @@ LoginWindow::LoginWindow()
     setWindowTitle("Online Store - Login");
     setMinimumWidth(320);
 
+    //making the UI of the login window
     m_username = new QLineEdit;
     m_password = new QLineEdit;
     m_password->setEchoMode(QLineEdit::Password);
@@ -30,6 +31,7 @@ LoginWindow::LoginWindow()
     connect(m_password, &QLineEdit::returnPressed, this, &LoginWindow::logIn);
     connect(registerButton, &QPushButton::clicked, this, &LoginWindow::openRegister);
 
+    //if the db falis to load the db
     QString error;
     if (!m_db.connect(error)) {
         m_message->setText("Cannot connect to the database:\n" + error);
@@ -51,12 +53,13 @@ void LoginWindow::logIn()
     m_password->clear();
     m_message->clear();
 
-    // open the store and hide this window (logging out shows it again)
+    //open the store and hide the login window
     StoreWindow* store = new StoreWindow(&m_db, this);
     store->show();
     hide();
 }
 
+//register window opens, keep the username and delete the password
 void LoginWindow::openRegister()
 {
     RegisterDialog dialog(&m_db, false, this);

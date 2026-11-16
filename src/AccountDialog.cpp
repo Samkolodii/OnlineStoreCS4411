@@ -5,20 +5,29 @@
 
 AccountDialog::AccountDialog(Database* db, QWidget* parent) : QDialog(parent)
 {
+
+    //connecting the database
     m_db = db;
 
+
+    //account title of the window
     setWindowTitle("My account");
     setMinimumWidth(360);
 
-    // fill the form with what's currently saved
+    //filler spots for the input of the data
     QJsonObject account = m_db->call("account_get")["data"].toObject();
+
     m_username = new QLineEdit(account["username"].toString());
     m_fullName = new QLineEdit(account["full_name"].toString());
+
     m_email = new QLineEdit(account["email"].toString());
     m_role = new QLabel(account["role"].toString());
+
+
     m_newPassword = new QLineEdit;
     m_newPassword->setEchoMode(QLineEdit::Password);
     m_newPassword->setPlaceholderText("Leave empty to keep");
+
     m_currentPassword = new QLineEdit;
     m_currentPassword->setEchoMode(QLineEdit::Password);
     m_currentPassword->setPlaceholderText("Required to save changes");
@@ -26,6 +35,7 @@ AccountDialog::AccountDialog(Database* db, QWidget* parent) : QDialog(parent)
 
     QPushButton* saveButton = new QPushButton("Save changes");
 
+    //ui of the Account window
     QFormLayout* layout = new QFormLayout(this);
     layout->addRow("Username", m_username);
     layout->addRow("Full name", m_fullName);
@@ -39,6 +49,7 @@ AccountDialog::AccountDialog(Database* db, QWidget* parent) : QDialog(parent)
     connect(saveButton, &QPushButton::clicked, this, &AccountDialog::save);
 }
 
+//save the information via clicking save
 void AccountDialog::save()
 {
     QString username = m_username->text().trimmed();

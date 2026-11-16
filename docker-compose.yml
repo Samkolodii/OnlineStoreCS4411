@@ -1,5 +1,4 @@
 services:
-  # Main store database (InnoDB — default engine)
   db:
     image: mariadb:11.4
     container_name: online-store-db
@@ -11,18 +10,5 @@ services:
     volumes:
       - data:/var/lib/mysql
 
-  # Second copy of the same store, using MyRocks instead of InnoDB
-  db_myrocks:
-    build: ./docker/myrocks
-    container_name: online-store-db-myrocks
-    environment:
-      MARIADB_ROOT_PASSWORD: root
-      MARIADB_DATABASE: store
-    ports:
-      - "4412:3306"
-    volumes:
-      - data_myrocks:/var/lib/mysql
-
 volumes:
   data:
-  data_myrocks:
